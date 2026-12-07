@@ -1,0 +1,11 @@
+{
+  // Renderer: runs in the browser part of Electron. No Node.js here.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": []
+  },
+  "include": ["src/renderer/**/*.ts"]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Only load files that belong to the app. No inline scripts, nothing from the internet. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'"
+    />
+    <title>Claude-mate</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="mate" data-status="idle">
+      <!-- Speech bubble: shows Claude's answer. Hidden until there is something to say. -->
+      <section id="bubble" class="bubble hidden" aria-live="polite">
+        <p id="bubble-text"></p>
+      </section>
+
+      <!-- Chat field: opens via hotkey or click on the character. -->
+      <form id="chat" class="chat hidden" autocomplete="off">
+        <input id="chat-input" type="text" placeholder="Frag mich etwas …" maxlength="4000" />
+        <button type="submit" aria-label="Senden">➤</button>
+      </form>
+
+      <!-- The character. The image changes with the status (idle, thinking, working, waiting, done). -->
+      <img
+        id="character"
+        class="character"
+        src="characters/default/idle.png"
+        alt="Claude-mate"
+        draggable="false"
+      />
+    </main>
+
+    <!-- Later (step 5): <script type="module" src="renderer.js"></script> -->
+  </body>
+</html>

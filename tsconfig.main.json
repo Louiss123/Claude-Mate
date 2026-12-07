@@ -1,0 +1,11 @@
+{
+  // Main process and preload: run in Node.js (inside Electron).
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "lib": ["es2023"],
+    "types": ["node"]
+  },
+  "include": ["src/main/**/*.ts", "src/preload/**/*.cts"]
+}
