@@ -4,3 +4,4 @@ out/
 .env
 CLAUDE.local.md
 memory.md
+*.local.html
