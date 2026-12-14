@@ -5,6 +5,8 @@ import path from "node:path";
 app.whenReady()
 .then(() => { 
     console.log("App is ready");
+
+    // creates the window with the rules
     const window = new BrowserWindow({
         width: 320,
         height: 480,
@@ -19,9 +21,11 @@ app.whenReady()
         },
     });
     window.loadFile(path.join(import.meta.dirname, "..", "renderer", "index.html"));
-    window.webContents.openDevTools({ mode: "detach" });
+    // devtools
+    // window.webContents.openDevTools({ mode: "detach" });
 
 
+    // moves the window to the given coordinate
     ipcMain.on("move-window", (_event, x: number, y: number) => {
         window.setPosition(Math.round(x), Math.round(y));
     });

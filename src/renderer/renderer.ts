@@ -1,10 +1,35 @@
-// UI logic of the character window (runs in the browser part of Electron, no Node.js here).
-// Still empty: the chat field and speech bubble come in feature/chat-input.
 export {};
-const character = document.getElementById("character");
+// extends window because mate was added at runtime
+declare global {
+    interface Window {
+        mate: {
+            moveWindow: (x: number, y: number) => void;
+        }
+    }
+}
 
+
+const character = document.getElementById("character");
+let dragging = false;
+let grabX = 0;
+let grabY = 0;
+
+// registering drag and sending coordinates
 if (character) {
-    character.addEventListener("mousedown", () => {
-        console.log("mouse down on character");
+    character.addEventListener("mousedown", (event) => {
+        dragging = true;
+        grabX = event.clientX;
+        grabY = event.clientY;
     });
-};
+
+    window.addEventListener("mousemove", (event) => {
+        if (dragging) {
+            window.mate.moveWindow(event.screenX - grabX, event.screenY - grabY);
+        }
+    });
+
+    window.addEventListener("mouseup", () => {
+        dragging = false;
+    });
+}
+
