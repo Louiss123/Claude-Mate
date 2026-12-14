@@ -36,6 +36,11 @@ app.whenReady().then(() => {
     // while dragging: move the window to the real cursor position
     ipcMain.on("drag", () => {
         const cursor = screen.getCursorScreenPoint();
-        window.setPosition(Math.round(cursor.x - grabX), Math.round(cursor.y - grabY));
+        window.setBounds({
+            x: Math.round(cursor.x - grabX),
+            y: Math.round(cursor.y - grabY),
+            width: 320,
+            height: 480,
+        });
     });
 });
