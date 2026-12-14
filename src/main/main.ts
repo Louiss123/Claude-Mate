@@ -9,6 +9,14 @@ app.whenReady()
     const window = new BrowserWindow({
         width: 320,
         height: 480,
+        transparent: true,
+        frame: false,
+        alwaysOnTop: true,
+        webPreferences: {
+            contextIsolation: true,
+            nodeIntegration: false,
+            sandbox: true,
+        },
     });
     window.loadFile(path.join(import.meta.dirname, "..", "renderer", "index.html"));
 });
